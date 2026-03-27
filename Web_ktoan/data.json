@@ -1,0 +1,17 @@
+{
+  "admin": [
+    {
+      "loai": "chi",
+      "mo_ta": "Tiền mua thức ăn cá",
+      "so_tien": 70000000.0,
+      "ngay": "27/03/2026 11:40"
+    },
+    {
+      "loai": "thu",
+      "danh_muc": "Kinh doanh",
+      "mo_ta": "Tiền bán cá",
+      "so_tien": 1000000000.0,
+      "ngay": "27/03/2026 13:59"
+    }
+  ]
+}

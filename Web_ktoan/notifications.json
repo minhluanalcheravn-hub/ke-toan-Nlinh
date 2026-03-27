@@ -1,0 +1,20 @@
+{
+  "admin": [
+    {
+      "id": 2,
+      "title": "☁️ Đồng bộ thành công",
+      "message": "Đã tạo bản sao lưu: backup_admin_20260327_140020.json",
+      "type": "success",
+      "time": "27/03/2026 14:00",
+      "read": false
+    },
+    {
+      "id": 1,
+      "title": "✅ Thêm giao dịch thành công",
+      "message": "Đã thêm Tiền bán cá với số tiền 1,000,000,000đ",
+      "type": "success",
+      "time": "27/03/2026 13:59",
+      "read": true
+    }
+  ]
+}

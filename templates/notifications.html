@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo - Kế toán Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-2 rounded-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-800">Kế toán Pro</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/dashboard" class="text-gray-600 hover:text-gray-800">Dashboard</a>
+                    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-all">
+                        Đăng xuất
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container mx-auto px-6 py-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-gray-800">🔔 Thông báo</h1>
+                <a href="/dashboard" class="text-blue-600 hover:text-blue-700">← Quay lại</a>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                {% if notifications %}
+                    <div class="divide-y divide-gray-200">
+                        {% for n in notifications %}
+                        <div class="p-6 hover:bg-gray-50 transition {% if not n.read %}bg-blue-50{% endif %}" id="notif-{{ n.id }}">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        {% if n.type == 'success' %}
+                                        <span class="text-green-500 mr-2">✅</span>
+                                        {% elif n.type == 'warning' %}
+                                        <span class="text-yellow-500 mr-2">⚠️</span>
+                                        {% elif n.type == 'error' %}
+                                        <span class="text-red-500 mr-2">❌</span>
+                                        {% elif n.type == 'reminder' %}
+                                        <span class="text-purple-500 mr-2">🔔</span>
+                                        {% else %}
+                                        <span class="text-blue-500 mr-2">ℹ️</span>
+                                        {% endif %}
+                                        <h3 class="font-semibold text-gray-800">{{ n.title }}</h3>
+                                        {% if not n.read %}
+                                        <span class="ml-2 px-2 py-1 text-xs bg-blue-500 text-white rounded-full">Mới</span>
+                                        {% endif %}
+                                    </div>
+                                    <p class="text-gray-600 mb-2">{{ n.message }}</p>
+                                    <p class="text-xs text-gray-400">{{ n.time }}</p>
+                                </div>
+                                {% if not n.read %}
+                                <button onclick="markAsRead({{ n.id }})" 
+                                        class="text-blue-600 hover:text-blue-800 text-sm">
+                                    Đánh dấu đã đọc
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-12">
+                        <div class="text-6xl mb-4">🔕</div>
+                        <p class="text-gray-500">Không có thông báo nào</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function markAsRead(id) {
+            fetch(`/mark_notification_read/${id}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const notifDiv = document.getElementById(`notif-${id}`);
+                        if (notifDiv) {
+                            notifDiv.classList.remove('bg-blue-50');
+                            const newBadge = notifDiv.querySelector('.bg-blue-500');
+                            if (newBadge) newBadge.remove();
+                            const button = notifDiv.querySelector('button');
+                            if (button) button.remove();
+                        }
+                    }
+                });
+        }
+    </script>
+</body>
+</html>

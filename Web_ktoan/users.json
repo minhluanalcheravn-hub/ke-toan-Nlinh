@@ -1,0 +1,11 @@
+{
+  "admin": {
+    "password": "123456",
+    "fullname": "Quản trị viên",
+    "email": ""
+  },
+  "nguyenvana": {
+    "password": "123456",
+    "fullname": "Nguyễn Văn A"
+  }
+}

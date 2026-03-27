@@ -1,0 +1,8 @@
+flask
+pandas
+openpyxl
+reportlab
+apscheduler
+flask-mail
+python-dateutil
+gunicorn
